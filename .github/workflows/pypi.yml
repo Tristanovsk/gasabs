@@ -1,0 +1,104 @@
+# Build gasabs and publish it on PyPI.
+#
+# - push of a tag v*: build, then publish on PyPI;
+# - by hand (Actions tab, "Run workflow"): build, then publish on TestPyPI or PyPI (first upload of a version
+#   already tagged, e.g. 0.2.0).
+#
+# Trusted publishing (no token stored): declare this repository (Tristanovsk/gasabs), this workflow (pypi.yml) and
+# the environment (pypi / testpypi) as a trusted publisher of the gasabs project on pypi.org and test.pypi.org
+# before the first run ("pending publisher" for a project not yet on the index).
+name: Publish on PyPI
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      repository:
+        description: 'Package index'
+        type: choice
+        options: [testpypi, pypi]
+        default: testpypi
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the sdist and the wheel
+        run: |
+          python -m pip install --upgrade pip build twine
+          python -m build
+          python -m twine check --strict dist/*
+
+      - name: Check the version and the content of the wheel
+        run: |
+          version=$(python -c "import ast, pathlib; t = pathlib.Path('gasabs/__init__.py').read_text(); print(next(n.value.value for n in ast.parse(t).body if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', '') == '__version__'))")
+          echo "version: $version"
+          if [[ "$GITHUB_REF_TYPE" == "tag" && "v$version" != "$GITHUB_REF_NAME" ]]; then
+            echo "the tag $GITHUB_REF_NAME does not match gasabs.__version__ ($version)"; exit 1
+          fi
+          unzip -l dist/*.whl
+          python - <<'PY'
+          import glob, zipfile, yaml
+          names = zipfile.ZipFile(glob.glob('dist/*.whl')[0]).namelist()
+          with zipfile.ZipFile(glob.glob('dist/*.whl')[0]) as z:
+              tables = yaml.safe_load(z.read('gasabs/data/registry.yml'))['tables']
+          missing = [t for t in tables if f'gasabs/data/{t}' not in names]
+          assert not missing, f'tables of the registry missing in the wheel: {missing}'
+          unwanted = [f for f in names if f.startswith(('tests/', 'scripts/'))]
+          assert not unwanted, f'tests or scripts in the wheel: {unwanted}'
+          print(f'{len(names)} files in the wheel, the {len(tables)} tables of the registry present')
+          PY
+
+      - name: Run the tests on the wheel (checksums, reference values of radcalnet_oc and hGRS)
+        run: |
+          python -m venv /tmp/venv
+          /tmp/venv/bin/pip install dist/*.whl pytest
+          # from a copy of the tests, so that the installed package is imported, not the repository
+          cp -r tests scripts /tmp/ && cd /tmp && /tmp/venv/bin/python -m pytest -q tests
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish-testpypi:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && inputs.repository == 'testpypi'
+    runs-on: ubuntu-latest
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/project/gasabs/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+
+  publish-pypi:
+    needs: build
+    if: github.event_name == 'push' || inputs.repository == 'pypi'
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/gasabs/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

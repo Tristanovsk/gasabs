@@ -53,6 +53,14 @@ transmittances, in a minor version that the release sets pin.
 
 Checksums and details: `gasabs/data/registry.yml`.
 
+## Releasing on PyPI
+
+`.github/workflows/pypi.yml` (trusted publishing, no token): a pushed tag `v*` matching `gasabs.__version__` builds,
+checks the wheel (tables of the registry present), runs the tests on the installed wheel and publishes on PyPI;
+"Run workflow" in the Actions tab publishes on TestPyPI or PyPI by hand. Before the first run, declare the pending
+publisher on pypi.org (and test.pypi.org): project `gasabs`, owner `Tristanovsk`, repository `gasabs`, workflow
+`pypi.yml`, environment `pypi` (`testpypi`).
+
 ## License
 
 Apache-2.0 (as radcalnet_oc, where the code comes from).
