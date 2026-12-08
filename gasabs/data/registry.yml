@@ -1,0 +1,41 @@
+# Tables of gasabs: checksum, provenance. A table changes only with a new entry (new file name or
+# version) and a minor version of the package; gasabs.verify() checks the checksums.
+registry_version: 1
+tables:
+  lut_abs_opt_thickness_normalized.nc:
+    sha256: 03711dcff88b66fe3beb3e8b2fc0d8110a66e86b8395fef07e1dd23fcb156aee
+    size: 1748235
+    description: REPTRAN fine absorption optical thickness of CH4, CO, CO2, H2O, N2O, NO2, O2, O3, O4 normalized to a unit
+      column, 349.9-2599.8 nm, 1000 hPa
+    source: libRadtran REPTRAN (fine resolution)
+    origin: radcalnet_oc data/lut/gases, commit 0e0a5cc (2025-03-19)
+  water_vapor_transmittance.nc:
+    sha256: d2e0323db96b183ded40ae3142bb16e195adaf182707bb16a5a47398c029be6c
+    size: 1612978
+    description: water-vapour transmittance of the PRISMA bands (air_mass 54, tcwv 16, wl 232); loaded by radcalnet_oc (LUT.Twv_lut),
+      not used by its simulation
+    source: unknown generator (PRISMA processing)
+    origin: radcalnet_oc data/lut/gases, commit 0e0a5cc (2025-03-19)
+  o2_lbl_tau.nc:
+    sha256: 6d495fb9f3e47b94ad5f5ee7b9b211ab919cfc92acfb85f6562be3d79c78b086
+    size: 1895175
+    description: line-by-line O2 vertical absorption optical thickness, O2-B 682.6-701.8 nm and O2-A 754.7-775.2 nm, 1013
+      hPa, 0.004 cm-1
+    source: HITRAN (HAPI Voigt profiles, no line mixing, no CIA), AFGL midlatitude summer profile
+    generator: scripts/make_o2_lbl_lut.py
+    origin: radcalnet_oc data/lut/gases, commit 6607695 (2026-11-11)
+  gas_coupling_eta.csv:
+    sha256: fe53160926dc9697fe8beaf340ab0695d86ccddf8209662ebe827beda3b68cc7
+    size: 3209
+    description: GasCoupling table, forms eta (effective air mass) and blend, 7 windows 684-990 nm, terms atm, w, Ed
+    source: SOS-ABS coupled simulations, set v2 (CKD 5 cm-1, US62, WMO maritime aerosols, Cox-Munk 5 m/s, 1013 hPa)
+    generator: radcalnet_oc scripts/sos_abs_coupling/make_luts.py and coupling.py
+    origin: radcalnet_oc data/auxdata, commit 3739376 (2026-11-12)
+  gas_coupling_ppld.csv:
+    sha256: 875031a5cf0a199c252c7daf88664f0f8eed049d26d780fd756520926877a76f
+    size: 3774
+    description: GasCoupling table, form ppld (photon path-length model), 7 windows 684-990 nm, terms atm, w, Ed; default
+      of radcalnet_oc (gas_coupling=path_length)
+    source: SOS-ABS coupled simulations, set v2 (CKD 5 cm-1 decomposed into exponential sums)
+    generator: radcalnet_oc scripts/sos_abs_coupling/make_luts.py and ppld.py
+    origin: radcalnet_oc data/auxdata, commit 27bf045 (2026-11-12)

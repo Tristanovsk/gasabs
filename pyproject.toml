@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gasabs"
+dynamic = ["version"]
+description = "Gaseous absorption of the atmosphere and its coupling with the scattering (REPTRAN, line-by-line O2, photon path-length model fitted on SOS-ABS)"
+readme = "README.md"
+authors = [{ name = "Tristan Harmel", email = "tristan.harmel@gmail.com" }]
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+keywords = ["gaseous absorption", "radiative transfer", "atmospheric correction", "Cal/Val", "ocean color"]
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Atmospheric Science",
+]
+dependencies = ["numpy", "pandas>=2.0.3", "xarray", "netcdf4", "pyyaml"]
+
+[project.optional-dependencies]
+dev = ["pytest", "build"]
+# reference values against radcalnet_oc (scripts/make_reference.py)
+reference = ["radcalnet_oc>=1.2"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["gasabs", "gasabs.*"]
+
+[tool.setuptools.package-data]
+"gasabs" = ["data/*.nc", "data/*.csv", "data/*.yml"]
+
+[tool.setuptools.dynamic]
+version = { attr = "gasabs.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[project.urls]
+Source = "https://github.com/Tristanovsk/gasabs"
