@@ -39,3 +39,10 @@ tables:
     source: SOS-ABS coupled simulations, set v2 (CKD 5 cm-1 decomposed into exponential sums)
     generator: radcalnet_oc scripts/sos_abs_coupling/make_luts.py and ppld.py
     origin: radcalnet_oc data/auxdata, commit 27bf045 (2026-11-12)
+  gas_coupling_ppld_fullrange.csv:
+    sha256: df663a7e6e21e33afb6b8aa2957a04d910c6b6d90756d620e49230be05abf529
+    size: 9373
+    description: GasCoupling table, form ppld, 364-2500 nm (19 windows, terms atm, w, Ed); hGRS option gas_coupling_table
+    source: SOS-ABS coupled simulations (radcalnet_oc scripts/sos_abs_coupling, commit d855393, fullrange.py fit_full)
+    generator: hGRS utils/fit_gas_coupling_full.py
+    origin: hGRS hgrs/data/aux/gas_coupling_ppld_full.csv, commit df9755b (2026-11-13)

@@ -7,6 +7,7 @@ the module paths.
 '''
 
 import numpy as np
+import pandas as pd
 import xarray as xr
 
 from .files import GAS_COUPLING_ETA_FILE as GAS_COUPLING_FILE, GAS_COUPLING_PPLD_FILE
@@ -76,6 +77,8 @@ class GasCoupling:
         if not table.form.isin(self.FORMS).all():
             raise ValueError(f'form must be one of {self.FORMS}')
         self.table = table
+        self._rows = {}
+        self._rows_table = None
 
     @property
     def windows(self):
@@ -87,10 +90,26 @@ class GasCoupling:
         '''Coefficients of a term and a window (:py:class:`pandas.Series`).'''
         if term not in self.TERMS:
             raise ValueError(f'term must be one of {self.TERMS}, not {term!r}')
-        r = self.table[(self.table.window == window) & (self.table.term == term)]
-        if len(r) != 1:
-            raise KeyError(f'no coefficients for window {window!r} and term {term!r}')
-        return r.iloc[0]
+        # rows cached (per-pixel calls of the processors); the cache follows a replacement of ``table``
+        if self._rows_table is not self.table:
+            self._rows, self._rows_table = {}, self.table
+        key = (term, window)
+        if key not in self._rows:
+            r = self.table[(self.table.window == window) & (self.table.term == term)]
+            self._rows[key] = r.iloc[0] if len(r) == 1 else len(r)
+        r = self._rows[key]
+        if not isinstance(r, pd.Series):
+            raise KeyError(f'no coefficients for window {window!r} and term {term!r}' if r == 0 else
+                           f'{r} rows for window {window!r} and term {term!r}')
+        return r
+
+    def has(self, term, window):
+        '''True if the table has coefficients for ``term`` in ``window``.'''
+        try:
+            self.row(term, window)
+        except KeyError:
+            return False
+        return True
 
     def form(self, term, window):
         '''Form of the correction of a term in a window, ``'eta'`` or ``'blend'``.'''

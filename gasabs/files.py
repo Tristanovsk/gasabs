@@ -16,6 +16,8 @@ O2_LBL_FILE = DATA / 'o2_lbl_tau.nc'
 GAS_COUPLING_ETA_FILE = DATA / 'gas_coupling_eta.csv'
 #: coupling table, photon path-length model (GasCoupling form 'ppld')
 GAS_COUPLING_PPLD_FILE = DATA / 'gas_coupling_ppld.csv'
+#: coupling table, photon path-length model over 364-2500 nm (19 windows, fitted for hGRS; option of hGRS)
+GAS_COUPLING_PPLD_FULLRANGE_FILE = DATA / 'gas_coupling_ppld_fullrange.csv'
 REGISTRY_FILE = DATA / 'registry.yml'
 
 
@@ -37,6 +39,17 @@ def verify():
         h = hashlib.sha256((DATA / name).read_bytes()).hexdigest()
         out[name] = h == entry['sha256']
     return out
+
+
+def table_file(name):
+    '''
+    Path of a table of the package from its file name (a key of the registry).
+
+    :raises KeyError: name not in the registry
+    '''
+    if name not in registry():
+        raise KeyError(f'{name!r} is not a table of gasabs: {sorted(registry())}')
+    return DATA / name
 
 
 def open_gas_lut(engine=None):

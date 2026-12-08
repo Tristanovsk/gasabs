@@ -98,14 +98,17 @@ class O2LineByLine:
     :ivar mask: cells of the grid covered by the table (:py:class:`numpy.ndarray` of booleans)
     '''
 
-    def __init__(self, wl, file=O2_LBL_FILE, block=32):
+    def __init__(self, wl, file=O2_LBL_FILE, block=32, wl_max=None):
         '''
         :param wl: wavelengths of the grid (nm), increasing
         :param file: line-by-line optical thickness table
         :param block: number of paths computed at once (memory: block x 187 502 values)
+        :param wl_max: upper limit (nm) of the lines kept, e.g. 730 for the O2-B band only (None: O2-B and O2-A)
         '''
         with xr.open_dataarray(file) as tau:
             tau = tau.load()
+        if wl_max is not None:
+            tau = tau.where(tau.wl < wl_max, drop=True)
         self.p_ref = float(tau.attrs['surface_pressure'])
         self.attrs = tau.attrs
         wl = np.asarray(wl, dtype=float)
