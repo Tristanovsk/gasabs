@@ -28,12 +28,13 @@ def computed():
 
 @pytest.mark.parametrize('ref_file', REFERENCES, ids=[p.stem for p in REFERENCES])
 def test_reference_hgrs(ref_file, computed):
-    """hGRS 2.1.0 (hgrs.gas_coupling.GasTransmittance) reproduced bit for bit."""
+    """hGRS 2.1.0 (hgrs.gas_coupling.GasTransmittance) reproduced: bit for bit on the machine of the reference, to
+    1e-12 elsewhere (numpy's exp may differ by one unit in the last place with the CPU and the numpy build)."""
     with xr.open_dataset(ref_file) as ref:
         ref = ref.load()
     assert set(ref.data_vars) == set(computed.data_vars)
     for v in ref.data_vars:
-        np.testing.assert_array_equal(computed[v].values, ref[v].values, err_msg=v)
+        np.testing.assert_allclose(computed[v].values, ref[v].values, rtol=1e-12, atol=1e-15, err_msg=v)
 
 
 def test_options(gas_lut):
