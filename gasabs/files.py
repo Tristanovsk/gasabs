@@ -8,6 +8,8 @@ import yaml
 DATA = files('gasabs.data')
 #: REPTRAN fine absorption optical thickness of the gases, normalized to a unit column (1000 hPa)
 GAS_LUT_FILE = DATA / 'lut_abs_opt_thickness_normalized.nc'
+#: H2O absorption at the REPTRAN fine representative wavelengths, with their weights (H2OReptran)
+H2O_REPTRAN_FILE = DATA / 'h2o_reptran_fine.nc'
 #: water-vapour transmittance of the PRISMA bands (air mass, water-vapour column)
 WATER_VAPOR_TRANSMITTANCE_FILE = DATA / 'water_vapor_transmittance.nc'
 #: line-by-line O2 vertical optical thickness in the O2-B and O2-A bands (HITRAN)

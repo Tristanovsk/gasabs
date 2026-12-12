@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.3.0 (2026-12-12)
+
+- `H2OReptran` (`gasabs.h2o`): water-vapour transmittance averaged over the REPTRAN fine representative wavelengths
+  of each band with their weights (1 to 18 per band), then over the bands of each cell of a wavelength grid
+  (nearest band for grids finer than the bands); direct (`transmittance(tcwv, air_mass)`) and photon path-length
+  (`transmittance_path_length`) forms. The table `lut_abs_opt_thickness_normalized.nc` keeps one H2O optical
+  thickness per band, and `exp(-m tau)` of that mean absorbs too much where the lines saturate: against uvspec
+  (reptran fine, US standard scaled, air mass 2.3, 5-50 kg m-2) the absorbed fraction of Sentinel-2 B9 was
+  +1 to +13 % (now within 0.1 %), B8 +14 to +19 % (0.1 %), B5 +4 to +13 % (1 %); the column that gives the B9
+  transmittance was 0.7-0.9 times the true one.
+- Table `h2o_reptran_fine.nc` (registry, `H2O_REPTRAN_FILE`): absorption per unit column at the 35 900 points of
+  the 21 685 REPTRAN fine bands 349.9-2600 nm, for 13 columns 0.5-80 kg m-2 (self broadening: B9 transmittance
+  -3 to -8 % between 5 and 50 kg m-2 at a fixed absorption per unit column), from the REPTRAN H2O lookup over the
+  AFGL US standard profile (`scripts/make_h2o_reptran_lut.py`).
+- uvspec reference values `tests/reference/h2o_reptran_uvspec.csv` (`scripts/make_reference_h2o_uvspec.py`) and
+  tests.
+- Former classes and tables unchanged: radcalnet_oc and hGRS reference values reproduced.
+
 ## 0.2.0 (2026-12-08)
 
 - `TermTransmittance` (`gasabs.terms`): the interface of hGRS (`hgrs.gas_coupling.GasTransmittance`), from the

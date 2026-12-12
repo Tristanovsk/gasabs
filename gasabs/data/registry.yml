@@ -46,3 +46,12 @@ tables:
     source: SOS-ABS coupled simulations (radcalnet_oc scripts/sos_abs_coupling, commit d855393, fullrange.py fit_full)
     generator: hGRS utils/fit_gas_coupling_full.py
     origin: hGRS hgrs/data/aux/gas_coupling_ppld_full.csv, commit df9755b (2026-11-13)
+  h2o_reptran_fine.nc:
+    sha256: 50ce2c13116f513d5ded9321cefc76b56bde867390f06e0cbbeaf8cb11f32fd8
+    size: 1998035
+    description: H2O absorption per unit column at the REPTRAN fine representative wavelengths (35 900 points of the
+      21 685 bands 349.9-2600 nm) with the REPTRAN weights, columns 0.5-80 kg m-2 (self broadening); H2OReptran
+    source: libRadtran REPTRAN fine (reptran_solar_fine.cdf, lookup H2O), AFGL US standard profile scaled to each
+      column
+    generator: scripts/make_h2o_reptran_lut.py
+    origin: gasabs 0.3.0 (2026-12-12)

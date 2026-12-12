@@ -10,6 +10,10 @@ instead of the ported copies (roadmap 2027, section 5.3).
 - `TermTransmittance`: the same physics from the vertical optical thicknesses, per term of the TOA signal
   (`dir`, `atm`, `w`), numpy arrays for the processors (interface of hGRS, `o2_model` `lbl_o2b` / `lbl` /
   `reptran`);
+- `H2OReptran`: water-vapour transmittance averaged over the REPTRAN representative wavelengths with their
+  weights, as libRadtran does, instead of `exp(-m tau)` of the mean optical thickness of each band (which absorbs
+  too much in the saturated bands: Sentinel-2 B9 +5 % of the absorbed fraction, B8 +17 %); self broadening
+  (absorption per unit column function of the column);
 - `GasCoupling`: coupling tables fitted on SOS-ABS coupled simulations (forms `eta`, `blend`, `ppld`, `ppld2`);
 - `path_length_transmittance`, `path_length_transmittance_mixture`;
 - tables with their checksums and provenance: `gasabs.registry()`, `gasabs.verify()`.
@@ -25,6 +29,9 @@ T_atm = gt.get_coupled_transmittance(2.5, 'atm', aot550=0.1, coupling=cp)
 ```
 
 ## Versions
+
+0.3.0 adds `H2OReptran` and its table `h2o_reptran_fine.nc`; the former classes and tables are unchanged (reference
+values of radcalnet_oc and hGRS reproduced), the processors switch to it by a setting of their own.
 
 0.2.0 adds the interface of hGRS (`TermTransmittance`); its reference values of hGRS 2.1.0
 (`tests/reference/reference_hgrs_2c6ac23.nc`) are reproduced bit for bit.
@@ -49,6 +56,7 @@ transmittances, in a minor version that the release sets pin.
 | `gas_coupling_eta.csv` | coupling, forms eta / blend | SOS-ABS set v2, radcalnet_oc 3739376 |
 | `gas_coupling_ppld.csv` | coupling, photon path-length model | SOS-ABS set v2, radcalnet_oc 27bf045 |
 | `gas_coupling_ppld_fullrange.csv` | coupling, photon path-length model, 364-2500 nm | fitted for hGRS, hGRS df9755b |
+| `h2o_reptran_fine.nc` | H2O at the REPTRAN representative wavelengths, weights, 0.5-80 kg m-2 | `scripts/make_h2o_reptran_lut.py` (libRadtran 2.0 data) |
 | `water_vapor_transmittance.nc` | H2O transmittance of the PRISMA bands | radcalnet_oc 0e0a5cc |
 
 Checksums and details: `gasabs/data/registry.yml`.
