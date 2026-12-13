@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.4.0 (2026-12-13)
+
+- Setting `h2o_model` of `GaseousTransmittance` (and class attribute `DEFAULT_H2O_MODEL`) and of
+  `TermTransmittance`: `'mean_tau'` (default; `exp(-m tau)` of the mean optical thickness of each REPTRAN band,
+  transmittances of 0.3 reproduced bit for bit, reference values of radcalnet_oc and hGRS unchanged) or
+  `'representative'` (`H2OReptran`: average over the REPTRAN representative wavelengths, self broadening). With
+  `'representative'`, the direct transmittance (`Tgas('h2o')`, `get_gaseous_transmittance`, `TermTransmittance.total`
+  and `water_vapor`), the photon path-length transmittance (`get_path_length_transmittance`, forms `ppld` and
+  `ppld2`, the optical path of the other gases added in each cell) and the coupled transmittance
+  (`get_coupled_transmittance`, all forms) use it. Sentinel-2 B9-like band (930-960 nm, 25 kg m-2, air mass 2.5):
+  mean transmittance 0.142 -> 0.183.
+- The cells of the line-by-line O2 bands keep the mean optical thickness of H2O (`h2o_rep_mask`), so that the
+  sub-cell distributions of O2 and H2O are not combined; the water vapour absorbs little there.
+- The coupling tables were fitted with the mean optical thickness: with `'representative'` they are used as they
+  are, not refitted; the processors switch by a setting of their own after their own validation.
+- `H2O_MODELS`, `H2O_MODEL` exported; tests `tests/test_h2o_model.py`.
+
 ## 0.3.0 (2026-12-12)
 
 - `H2OReptran` (`gasabs.h2o`): water-vapour transmittance averaged over the REPTRAN fine representative wavelengths

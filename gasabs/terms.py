@@ -26,6 +26,11 @@ radcalnet_oc), kept so that hGRS 2.1.0 is reproduced:
 * the factor :math:`\kappa` (``coef_abs_scat``) of O2, O4 and CO2 applies outside the windows only;
 * ``o2_model='lbl_o2b'``: line-by-line O2 in the O2-B band only (REPTRAN in the O2-A band).
 
+``h2o_model='representative'`` averages the water-vapour transmittance over the REPTRAN representative
+wavelengths (:py:class:`~gasabs.H2OReptran`) instead of :math:`\exp(-m W \kappa)` of the mean optical thickness of
+each band, outside the cells of the line-by-line O2 (as :py:class:`~gasabs.GaseousTransmittance`); the default
+``'mean_tau'`` reproduces gasabs 0.3.
+
 Ported back from hGRS 2.1.0 (``hgrs.gas_coupling.GasTransmittance``, itself ported from radcalnet_oc d4f6c6f).
 '''
 
@@ -34,7 +39,8 @@ import xarray as xr
 
 from .coupling import GasCoupling
 from .files import GAS_COUPLING_PPLD_FILE
-from .transmittance import O2LineByLine, path_length_transmittance
+from .h2o import H2OReptran
+from .transmittance import H2O_MODELS, O2LineByLine, path_length_transmittance
 
 GAS_COUPLINGS = ('path_length', 'decoupled')
 O2_MODELS = ('lbl_o2b', 'lbl', 'reptran')
@@ -61,13 +67,19 @@ class TermTransmittance:
         band (air masses 1-3.5).
     :param ppld_file: coefficient table of the photon path-length model (form ``'ppld'``), file or
         :py:class:`~gasabs.GasCoupling`; None: :py:data:`gasabs.GAS_COUPLING_PPLD_FILE`
+    :param h2o_model: ``'mean_tau'`` (mean optical thickness of each REPTRAN band, as hGRS 2.1) or
+        ``'representative'`` (REPTRAN representative wavelengths, :py:class:`~gasabs.H2OReptran`, outside the
+        cells of the line-by-line O2). The coefficient table was fitted with the mean optical thickness.
     '''
 
-    def __init__(self, gas_lut, coef_abs_scat, coupling='path_length', o2_model='lbl_o2b', ppld_file=None):
+    def __init__(self, gas_lut, coef_abs_scat, coupling='path_length', o2_model='lbl_o2b', ppld_file=None,
+                 h2o_model='mean_tau'):
         if coupling not in GAS_COUPLINGS:
             raise ValueError(f'gas coupling must be one of {GAS_COUPLINGS}, not {coupling!r}')
         if o2_model not in O2_MODELS:
             raise ValueError(f'o2 model must be one of {O2_MODELS}, not {o2_model!r}')
+        if h2o_model not in H2O_MODELS:
+            raise ValueError(f'h2o model must be one of {H2O_MODELS}, not {h2o_model!r}')
         self.gas_lut = gas_lut
         self.wl = gas_lut.wl.values
         self.coef_abs_scat = coef_abs_scat
@@ -88,6 +100,14 @@ class TermTransmittance:
             if self.o2_lbl is not None and ok.sum() > 1 and (self.o2_lbl.mask & ok).any():
                 sub = O2LineByLine(self.wl[ok], wl_max=self._o2_wl_max)
             self._windows.append((name, ok, sub))
+        # water vapour at the REPTRAN representative wavelengths, outside the cells of the line-by-line O2
+        self.h2o_model = h2o_model
+        self.h2o_rep = H2OReptran(self.wl) if h2o_model == 'representative' else None
+        self.h2o_rep_mask = np.zeros(self.wl.size, dtype=bool)
+        if self.h2o_rep is not None:
+            self.h2o_rep_mask = self.h2o_rep.mask.copy()
+            if self.o2_lbl is not None:
+                self.h2o_rep_mask &= ~self.o2_lbl.mask
 
     # windows ------------------------------------------------------------------------------------
     def masks(self, wl, gas=''):
@@ -143,6 +163,25 @@ class TermTransmittance:
             t = t * self.o2_lbl.transmittance(air_mass * pressure / self.o2_lbl.p_ref)
         return t
 
+    def _h2o_direct(self, air_mass, tcwv, t_other):
+        '''direct beam of the representative water vapour times ``t_other`` (fine grid; used in the cells of
+        h2o_rep_mask)'''
+        return t_other * self.h2o_rep.transmittance(tcwv, air_mass)
+
+    def _h2o_coupled(self, term, air_mass, tcwv, aot550, tau_other, t):
+        '''path-length model of the representative water vapour plus the optical thickness ``tau_other`` in the
+        cells of h2o_rep_mask inside the windows, in place in ``t``'''
+        for name, ok, _ in self._windows:
+            cells = ok & self.h2o_rep_mask
+            if not self.ppld.has(term, name) or not cells.any():
+                continue
+            eta, s2 = self.eta_s2(term, name, air_mass, aot550, tcwv / 10.)
+            tau_add = None if tau_other is None else (air_mass * tau_other)[None, :]
+            tp = self.h2o_rep.transmittance_path_length(np.atleast_1d(tcwv), np.atleast_1d(air_mass),
+                                                        np.atleast_1d(eta), np.atleast_1d(s2), tau_add=tau_add)[0]
+            t[cells] = tp[cells]
+        return t
+
     def _coupled(self, term, air_mass, pressure, tau, aot550, h2o, t):
         '''path-length model of ``term`` in the windows, for the optical thickness ``tau`` (and the O2 lines),
         in place in the direct-beam transmittance ``t``'''
@@ -170,9 +209,16 @@ class TermTransmittance:
         '''
         tau = self.tau_uncoupled(to3c, tno2c, tch4c) + self.tau_background(pressure) + self.tau_water_vapor(tcwv)
         t = self._direct(air_mass, pressure, tau)
+        if self.h2o_rep is not None:
+            tau_other = tau - self.tau_water_vapor(tcwv)
+            mask = self.h2o_rep_mask
+            t[mask] = self._h2o_direct(air_mass, tcwv, np.exp(-air_mass * tau_other))[mask]
         if term == 'dir' or self.coupling == 'decoupled':
             return t
-        return self._coupled(term, air_mass, pressure, tau, aot550, tcwv / 10., t)
+        t = self._coupled(term, air_mass, pressure, tau, aot550, tcwv / 10., t)
+        if self.h2o_rep is not None:
+            t = self._h2o_coupled(term, air_mass, tcwv, aot550, tau_other, t)
+        return t
 
     def total_table(self, term, air_mass, pressure, to3c, tno2c, tch4c, tcwv_values, aot550=0.1):
         ''':py:meth:`total` for several water vapour columns: DataArray (tcwv, wl)'''
@@ -200,12 +246,16 @@ class TermTransmittance:
         '''
         tau = self.tau_water_vapor(tcwv)
         t = np.exp(-air_mass * tau)
+        if self.h2o_rep is not None:
+            t[self.h2o_rep_mask] = self._h2o_direct(air_mass, tcwv, 1.)[self.h2o_rep_mask]
         if term != 'dir' and self.coupling == 'path_length':
             for name, ok, _ in self._windows:
                 if not self.ppld.has(term, name):
                     continue
                 eta, s2 = self.eta_s2(term, name, air_mass, aot550, tcwv / 10.)
                 t[ok] = path_length_transmittance(eta * air_mass * tau[ok], s2)
+            if self.h2o_rep is not None:
+                t = self._h2o_coupled(term, air_mass, tcwv, aot550, None, t)
         return t
 
     def water_vapor_table(self, term, air_mass, tcwv_values, aot550=0.1):
