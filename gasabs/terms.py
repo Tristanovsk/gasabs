@@ -27,7 +27,7 @@ radcalnet_oc), kept so that hGRS 2.1.0 is reproduced:
 * ``o2_model='lbl_o2b'``: line-by-line O2 in the O2-B band only (REPTRAN in the O2-A band).
 
 ``h2o_model='representative'`` averages the water-vapour transmittance over the REPTRAN representative
-wavelengths (:py:class:`~gasabs.H2OReptran`) instead of :math:`\exp(-m W \kappa)` of the mean optical thickness of
+wavelengths (``gasabs.H2OReptran``) instead of :math:`\exp(-m W \kappa)` of the mean optical thickness of
 each band, outside the cells of the line-by-line O2 (as :py:class:`~gasabs.GaseousTransmittance`); the default
 ``'mean_tau'`` reproduces gasabs 0.3.
 
@@ -68,7 +68,7 @@ class TermTransmittance:
     :param ppld_file: coefficient table of the photon path-length model (form ``'ppld'``), file or
         :py:class:`~gasabs.GasCoupling`; None: :py:data:`gasabs.GAS_COUPLING_PPLD_FILE`
     :param h2o_model: ``'mean_tau'`` (mean optical thickness of each REPTRAN band, as hGRS 2.1) or
-        ``'representative'`` (REPTRAN representative wavelengths, :py:class:`~gasabs.H2OReptran`, outside the
+        ``'representative'`` (REPTRAN representative wavelengths, ``gasabs.H2OReptran``, outside the
         cells of the line-by-line O2). The coefficient table was fitted with the mean optical thickness.
     '''
 

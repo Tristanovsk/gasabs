@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1 (2026-12-13)
+
+- Docstrings only: the references added in 0.4.0 (`gasabs.H2OReptran`, `DEFAULT_H2O_MODEL`, `h2o_rep`,
+  `h2o_rep_mask`) are written as literals. The subclass of radcalnet_oc (`ConfiguredGaseousTransmittance`)
+  inherits these docstrings, and its strict documentation build could not resolve them. No change of the code or
+  of the transmittances.
+
 ## 0.4.0 (2026-12-13)
 
 - Setting `h2o_model` of `GaseousTransmittance` (and class attribute `DEFAULT_H2O_MODEL`) and of

@@ -194,7 +194,7 @@ class GaseousTransmittance(Gases):
     REPTRAN is used for O2 too.
 
     With ``h2o_model='representative'``, the water-vapour transmittance is averaged over the REPTRAN
-    representative wavelengths of each band (:py:class:`~gasabs.H2OReptran`) instead of
+    representative wavelengths of each band (``gasabs.H2OReptran``) instead of
     :math:`\exp(-m\, c\, U\, \kappa)` of the mean optical thickness of the band, which absorbs too much where the
     lines saturate (940 nm band). In the cells of the line-by-line O2 bands (``o2_model='lbl'``) the mean optical
     thickness is kept, so that the sub-cell distributions of O2 and H2O are not combined; the water vapour
@@ -220,8 +220,8 @@ class GaseousTransmittance(Gases):
         :param o2_model: absorption of O2, ``'reptran'`` or ``'lbl'`` (line by line in the O2-B and O2-A
             bands); by default :py:attr:`DEFAULT_O2_MODEL` (``'lbl'``)
         :param h2o_model: absorption of H2O, ``'mean_tau'`` (mean optical thickness of each REPTRAN band) or
-            ``'representative'`` (REPTRAN representative wavelengths, :py:class:`~gasabs.H2OReptran`); by default
-            :py:attr:`DEFAULT_H2O_MODEL` (``'mean_tau'``)
+            ``'representative'`` (REPTRAN representative wavelengths, ``gasabs.H2OReptran``); by default
+            ``DEFAULT_H2O_MODEL`` (``'mean_tau'``)
         '''
         Gases.__init__(self)
         self.air_mass = 1. / np.cos(np.radians(zenith_angle))
@@ -246,7 +246,7 @@ class GaseousTransmittance(Gases):
     @property
     def h2o_rep(self):
         '''Water vapour at the REPTRAN representative wavelengths on the wavelengths of the gaseous LUT
-        (:py:class:`~gasabs.H2OReptran`, loaded once).'''
+        (``gasabs.H2OReptran``, loaded once).'''
         if self._h2o_rep is None:
             from .h2o import H2OReptran
             self._h2o_rep = H2OReptran(self.gas_lut.wl.values)
@@ -254,7 +254,7 @@ class GaseousTransmittance(Gases):
 
     @property
     def h2o_rep_mask(self):
-        '''Cells where ``h2o_model='representative'`` applies: covered by :py:attr:`h2o_rep`, outside the
+        '''Cells where ``h2o_model='representative'`` applies: covered by ``h2o_rep``, outside the
         line-by-line O2 bands (``o2_model='lbl'``); none with ``h2o_model='mean_tau'``.'''
         if self.h2o_model != 'representative':
             return np.zeros(self.gas_lut.wl.size, dtype=bool)
@@ -265,9 +265,9 @@ class GaseousTransmittance(Gases):
 
     def Tgas_h2o_representative(self):
         r'''
-        Water-vapour transmittance at the REPTRAN representative wavelengths (:py:class:`~gasabs.H2OReptran`) for
+        Water-vapour transmittance at the REPTRAN representative wavelengths (``gasabs.H2OReptran``) for
         the column :math:`c_{H_2O}\, U_{H_2O}` and the air mass of the object, in the cells of
-        :py:attr:`h2o_rep_mask` (1 elsewhere).
+        ``h2o_rep_mask`` (1 elsewhere).
 
         :return: :py:class:`xarray.DataArray` with the dimensions of ``air_mass`` and ``gas_tc['h2o']``
             followed by ``wl``
@@ -398,9 +398,9 @@ class GaseousTransmittance(Gases):
             :py:func:`path_length_transmittance_mixture`); None: single distribution
         :return: transmittance at the wavelengths of the gaseous LUT
 
-        With ``h2o_model='representative'`` and ``'h2o'`` in ``gases``, the cells of :py:attr:`h2o_rep_mask` are
+        With ``h2o_model='representative'`` and ``'h2o'`` in ``gases``, the cells of ``h2o_rep_mask`` are
         averaged over the REPTRAN representative wavelengths of H2O, the optical path of the other gases added
-        (:py:meth:`H2OReptran.transmittance_path_length`).
+        (``H2OReptran.transmittance_path_length``).
         '''
         out = self._path_length_mean_tau(air_mass, eta, s2, gases, mixture)
         if self.h2o_model != 'representative' or 'h2o' not in gases or not self.h2o_rep_mask.any():

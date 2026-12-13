@@ -14,7 +14,7 @@ of the Earth-observation processors (radcalnet_oc, hGRS, GRS, S3FLEX, invRrs).
 * the tables, their checksums and provenance (:py:mod:`gasabs.files`).
 '''
 
-__version__ = '0.4.0'
+__version__ = '0.4.1'
 
 from .files import (GAS_LUT_FILE, H2O_REPTRAN_FILE, WATER_VAPOR_TRANSMITTANCE_FILE, O2_LBL_FILE, GAS_COUPLING_ETA_FILE,
                     GAS_COUPLING_PPLD_FILE, GAS_COUPLING_PPLD_FULLRANGE_FILE, open_gas_lut, registry, table_file,
