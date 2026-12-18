@@ -20,6 +20,8 @@ GAS_COUPLING_ETA_FILE = DATA / 'gas_coupling_eta.csv'
 GAS_COUPLING_PPLD_FILE = DATA / 'gas_coupling_ppld.csv'
 #: coupling table, photon path-length model over 364-2500 nm (19 windows, fitted for hGRS; option of hGRS)
 GAS_COUPLING_PPLD_FULLRANGE_FILE = DATA / 'gas_coupling_ppld_fullrange.csv'
+#: coupling of the tropospheric NO2: factor of the column per term (NO2Coupling)
+GAS_COUPLING_NO2_FILE = DATA / 'gas_coupling_no2.csv'
 REGISTRY_FILE = DATA / 'registry.yml'
 
 

@@ -55,3 +55,11 @@ tables:
       column
     generator: scripts/make_h2o_reptran_lut.py
     origin: gasabs 0.3.0 (2026-12-12)
+  gas_coupling_no2.csv:
+    sha256: 35a5a4da80eed27b537fe7393c44ac6be3acc2fc717d9d9673f30d0f6145a5f0
+    size: 37358
+    description: NO2Coupling table, factor eta of the tropospheric NO2 column per term (R0, A, Ed), layers 0-1 km (bl)
+      and 2-5 km (ft), WMO maritime and urban aerosols, 365-560 nm, SZA 20-70, AOT550 0.05-0.4
+    source: SOS-ABS coupled simulations (NO2 alone, US mid-latitude profile + 1e16 molec cm-2, CKD 5 cm-1, VZA 30)
+    generator: radcalnet_oc scripts/sos_abs_coupling/make_luts_no2.py fit
+    origin: radcalnet_oc scripts/sos_abs_coupling/gas_coupling_no2_full.csv, commit b1b1307 (2026-12-14)

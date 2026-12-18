@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.0 (2026-12-18)
+
+- `NO2Coupling`, `split_no2_column` (`gasabs.no2`): effective NO2 column per term of the TOA signal,
+  `C_strat + eta_X C_trop`, the stratospheric part (`NO2_STRAT`, 3e15 molec cm-2) along the direct beam and the
+  tropospheric excess of the total column (CAMS `tcno2`) with a factor per term: `'atm'` (path reflectance),
+  `'w'` (water-leaving signal), `'Ed'` (irradiance), `'dir'` (1). The processors divided the whole signal by the
+  direct transmittance of the total column: for 1e16 molec cm-2 in the boundary layer, rho_w too high by 1.8e-3
+  (maritime) to 2.5e-3 (urban) at 412 nm, SZA 40 (SOS-ABS emulation of GRS).
+- Table `gas_coupling_no2.csv` (registry, `GAS_COUPLING_NO2_FILE`): eta of R0, A and Ed fitted on SOS-ABS coupled
+  simulations (radcalnet_oc make_luts_no2.py, commit b1b1307), layers 0-1 km (`'bl'`) and 2-5 km (`'ft'`), WMO
+  maritime and urban aerosols, 365-560 nm, SZA 20-70, AOT550 0.05-0.4. At 412 nm, SZA 40, AOT 0.15: eta_atm 0.29
+  (bl, maritime), 0.25 (bl, urban), 0.63 (ft); eta_w, eta_Ed 1.2.
+- No change of the other transmittances; tests `tests/test_no2.py`.
+
 ## 0.4.1 (2026-12-13)
 
 - Docstrings only: the references added in 0.4.0 (`gasabs.H2OReptran`, `DEFAULT_H2O_MODEL`, `h2o_rep`,
