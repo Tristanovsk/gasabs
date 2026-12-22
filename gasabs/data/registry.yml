@@ -39,6 +39,15 @@ tables:
     source: SOS-ABS coupled simulations, set v2 (CKD 5 cm-1 decomposed into exponential sums)
     generator: radcalnet_oc scripts/sos_abs_coupling/make_luts.py and ppld.py
     origin: radcalnet_oc data/auxdata, commit 27bf045 (2026-11-12)
+  gas_coupling_ppld_h2o700.csv:
+    sha256: 11b6f409dfd35fc68fe6073ec64389b3c13263699e43159871c43c9a53ece9b9
+    size: 4387
+    description: GasCoupling table, form ppld, the 7 windows of gas_coupling_ppld.csv (same rows) and the window H2O-700
+      (698-712 nm, OLCI Oa11, MSI B5); not the default
+    source: SOS-ABS coupled simulations, set v2, and the same set at 698-712 nm (SOS-ABS e29919f, 22 December 2026)
+    generator: radcalnet_oc scripts/sos_abs_coupling/coupling.py and ppld.py, run_700.py and fit_700.py of
+      /data/sos_abs_coupling/v2_700
+    origin: /data/sos_abs_coupling/v2_700 (2026-12-22)
   gas_coupling_ppld_fullrange.csv:
     sha256: df663a7e6e21e33afb6b8aa2957a04d910c6b6d90756d620e49230be05abf529
     size: 9373

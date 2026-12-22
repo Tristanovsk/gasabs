@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Table `gas_coupling_ppld_h2o700.csv` (`GAS_COUPLING_PPLD_H2O700_FILE`): `gas_coupling_ppld.csv` with the window H2O-700
+  (698-712 nm), which had no coupling (direct transmittance) although OLCI Oa11 and Sentinel-2 B5 cover it. Same SOS-ABS
+  simulations and fit as the other windows, whose rows are unchanged. Window mean of the path transmittance against the
+  simulations: bias -20.2e-3 (direct) -> 1.5e-3. Not the default: the reference values are unchanged.
+
 ## 0.4.1 (2026-12-13)
 
 - Docstrings only: the references added in 0.4.0 (`gasabs.H2OReptran`, `DEFAULT_H2O_MODEL`, `h2o_rep`,

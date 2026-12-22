@@ -63,6 +63,7 @@ transmittances, in a minor version that the release sets pin.
 | `o2_lbl_tau.nc` | O2 line by line (HITRAN), O2-B and O2-A | `scripts/make_o2_lbl_lut.py`, radcalnet_oc 6607695 |
 | `gas_coupling_eta.csv` | coupling, forms eta / blend | SOS-ABS set v2, radcalnet_oc 3739376 |
 | `gas_coupling_ppld.csv` | coupling, photon path-length model | SOS-ABS set v2, radcalnet_oc 27bf045 |
+| `gas_coupling_ppld_h2o700.csv` | the same, with the window 698-712 nm (option) | SOS-ABS set v2 and 698-712 nm runs, December 2026 |
 | `gas_coupling_ppld_fullrange.csv` | coupling, photon path-length model, 364-2500 nm | fitted for hGRS, hGRS df9755b |
 | `h2o_reptran_fine.nc` | H2O at the REPTRAN representative wavelengths, weights, 0.5-80 kg m-2 | `scripts/make_h2o_reptran_lut.py` (libRadtran 2.0 data) |
 | `water_vapor_transmittance.nc` | H2O transmittance of the PRISMA bands | radcalnet_oc 0e0a5cc |

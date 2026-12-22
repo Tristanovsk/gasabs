@@ -18,6 +18,8 @@ O2_LBL_FILE = DATA / 'o2_lbl_tau.nc'
 GAS_COUPLING_ETA_FILE = DATA / 'gas_coupling_eta.csv'
 #: coupling table, photon path-length model (GasCoupling form 'ppld')
 GAS_COUPLING_PPLD_FILE = DATA / 'gas_coupling_ppld.csv'
+#: the same table with the window H2O-700 (698-712 nm) added
+GAS_COUPLING_PPLD_H2O700_FILE = DATA / 'gas_coupling_ppld_h2o700.csv'
 #: coupling table, photon path-length model over 364-2500 nm (19 windows, fitted for hGRS; option of hGRS)
 GAS_COUPLING_PPLD_FULLRANGE_FILE = DATA / 'gas_coupling_ppld_fullrange.csv'
 REGISTRY_FILE = DATA / 'registry.yml'
