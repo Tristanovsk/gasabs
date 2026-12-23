@@ -36,7 +36,7 @@ def implementation(name):
         import gasabs as g
         return dict(version=g.__version__, file=g.__file__, GT=g.GaseousTransmittance, GC=g.GasCoupling,
                     O2=g.O2LineByLine, pl=g.path_length_transmittance, plm=g.path_length_transmittance_mixture,
-                    gas_lut=g.GAS_LUT_FILE, eta=g.GAS_COUPLING_ETA_FILE, ppld=g.GAS_COUPLING_PPLD_FILE)
+                    gas_lut=g.GAS_LUT_FILE, eta=g.GAS_COUPLING_ETA_FILE, ppld=g.GAS_COUPLING_PPLD_V2_FILE)
     import radcalnet_oc as r
     from radcalnet_oc import kernel as k
     from importlib.resources import files

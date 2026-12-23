@@ -34,7 +34,7 @@ def implementation(name):
     if name == 'gasabs':
         import gasabs as g
         return dict(cls=g.TermTransmittance, version=g.__version__, file=g.__file__, gas_lut=g.GAS_LUT_FILE,
-                    ppld=g.GAS_COUPLING_PPLD_FILE, fullrange=g.GAS_COUPLING_PPLD_FULLRANGE_FILE)
+                    ppld=g.GAS_COUPLING_PPLD_V2_FILE, fullrange=g.GAS_COUPLING_PPLD_FULLRANGE_V3_FILE)
     import hgrs
     from hgrs import gas_coupling as gc
     from importlib.resources import files

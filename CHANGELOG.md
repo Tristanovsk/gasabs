@@ -1,11 +1,20 @@
 # Changelog
 
-## Unreleased
+## Unreleased (0.5.0.dev0+h2o700)
 
-- Table `gas_coupling_ppld_h2o700.csv` (`GAS_COUPLING_PPLD_H2O700_FILE`): `gas_coupling_ppld.csv` with the window H2O-700
-  (698-712 nm), which had no coupling (direct transmittance) although OLCI Oa11 and Sentinel-2 B5 cover it. Same SOS-ABS
-  simulations and fit as the other windows, whose rows are unchanged. Window mean of the path transmittance against the
-  simulations: bias -20.2e-3 (direct) -> 1.5e-3. Not the default: the reference values are unchanged.
+- **Change of the default photon path-length table**: `GAS_COUPLING_PPLD_FILE` is `gas_coupling_ppld_h2o700.csv`, the former
+  table with the window H2O-700 (698-712 nm). This range had no coupling (direct transmittance) although OLCI Oa11 and
+  Sentinel-2 B5 cover it. Same SOS-ABS simulations and fit as the other windows, whose rows are unchanged: only the
+  coupled transmittances at 698-712 nm change (`GasCoupling` with this file, `TermTransmittance` by default). Simulated TOA
+  reflectance over water: about +1 % in Oa11, +1.4 to +1.9 % in B5.
+- `GAS_COUPLING_PPLD_FULLRANGE_FILE` is `gas_coupling_ppld_fullrange_h2o700.csv`: the same window in the full-range table.
+- The former tables are unchanged and give the former values: `GAS_COUPLING_PPLD_V2_FILE` (`gas_coupling_ppld.csv`),
+  `GAS_COUPLING_PPLD_FULLRANGE_V3_FILE` (`gas_coupling_ppld_fullrange.csv`); the reference tests use them.
+- Validation: window mean of the path transmittance against the simulations, bias -20.2e-3 (direct) -> 1.5e-3; coastal
+  matchups (VEIT, GABU, CORO, 2142 OLCI and MSI scenes): the step of the excess from 665 to 709 nm is halved, and the
+  excess of Oa11 and B5 above the line of the neighbouring bands goes from 0.24-0.59e-3 to within 0.11e-3.
+- Uncertainty: the table is fitted for an aerosol scale height of 2 km; with 1 km the coupling effect is 14-18 % smaller at
+  an AOT of 0.15, 5 % at 0.05. The matchups in humid air suggest a correction about 30 % too strong (0.25e-3).
 
 ## 0.4.1 (2026-12-13)
 

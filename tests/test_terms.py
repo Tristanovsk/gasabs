@@ -72,8 +72,8 @@ def test_terms(gas_lut):
     assert t_w[absorbing].mean() < t_dir[absorbing].mean()
     dec = TermTransmittance(gas_lut, 1., coupling='decoupled')
     np.testing.assert_array_equal(dec.total('atm', *args), t_dir)
-    # half-open windows: the upper bound is outside
-    lo, hi = next(iter(tt.ppld.windows.values()))
+    # half-open windows: the upper bound is outside (last window: no contiguous one above)
+    lo, hi = tt.ppld.windows['H2O-940']
     assert not tt.coupled_mask([hi])[0] and tt.coupled_mask([lo])[0]
 
 
@@ -95,8 +95,9 @@ def test_coupling_row_cache():
 
 
 def test_table_file():
-    assert gasabs.table_file('gas_coupling_ppld_fullrange.csv') == gasabs.GAS_COUPLING_PPLD_FULLRANGE_FILE
+    assert gasabs.table_file('gas_coupling_ppld_fullrange_h2o700.csv') == gasabs.GAS_COUPLING_PPLD_FULLRANGE_FILE
+    assert gasabs.table_file('gas_coupling_ppld_fullrange.csv') == gasabs.GAS_COUPLING_PPLD_FULLRANGE_V3_FILE
     with pytest.raises(KeyError):
         gasabs.table_file('nothing.csv')
     cp = GasCoupling(gasabs.GAS_COUPLING_PPLD_FULLRANGE_FILE)
-    assert set(cp.table.form) == {'ppld'} and len(cp.windows) == 19
+    assert set(cp.table.form) == {'ppld'} and len(cp.windows) == 20

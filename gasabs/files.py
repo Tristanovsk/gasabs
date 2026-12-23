@@ -16,12 +16,17 @@ WATER_VAPOR_TRANSMITTANCE_FILE = DATA / 'water_vapor_transmittance.nc'
 O2_LBL_FILE = DATA / 'o2_lbl_tau.nc'
 #: coupling table, effective air masses and blend (GasCoupling forms 'eta', 'blend')
 GAS_COUPLING_ETA_FILE = DATA / 'gas_coupling_eta.csv'
-#: coupling table, photon path-length model (GasCoupling form 'ppld')
-GAS_COUPLING_PPLD_FILE = DATA / 'gas_coupling_ppld.csv'
-#: the same table with the window H2O-700 (698-712 nm) added
+#: coupling table, photon path-length model (GasCoupling form 'ppld'), 684-990 nm, default of gasabs up to 0.4: no window
+#: at 698-712 nm (direct transmittance there)
+GAS_COUPLING_PPLD_V2_FILE = DATA / 'gas_coupling_ppld.csv'
+#: the same table with the window H2O-700 (698-712 nm)
 GAS_COUPLING_PPLD_H2O700_FILE = DATA / 'gas_coupling_ppld_h2o700.csv'
-#: coupling table, photon path-length model over 364-2500 nm (19 windows, fitted for hGRS; option of hGRS)
-GAS_COUPLING_PPLD_FULLRANGE_FILE = DATA / 'gas_coupling_ppld_fullrange.csv'
+#: default photon path-length table
+GAS_COUPLING_PPLD_FILE = GAS_COUPLING_PPLD_H2O700_FILE
+#: photon path-length model over 364-2500 nm (19 windows, fitted for hGRS), without the window 698-712 nm
+GAS_COUPLING_PPLD_FULLRANGE_V3_FILE = DATA / 'gas_coupling_ppld_fullrange.csv'
+#: the same table with the window H2O-700 (20 windows); option of hGRS
+GAS_COUPLING_PPLD_FULLRANGE_FILE = DATA / 'gas_coupling_ppld_fullrange_h2o700.csv'
 REGISTRY_FILE = DATA / 'registry.yml'
 
 

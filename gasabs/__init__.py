@@ -14,11 +14,12 @@ of the Earth-observation processors (radcalnet_oc, hGRS, GRS, S3FLEX, invRrs).
 * the tables, their checksums and provenance (:py:mod:`gasabs.files`).
 '''
 
-__version__ = '0.4.1'
+__version__ = '0.5.0.dev0+h2o700'
 
 from .files import (GAS_LUT_FILE, H2O_REPTRAN_FILE, WATER_VAPOR_TRANSMITTANCE_FILE, O2_LBL_FILE, GAS_COUPLING_ETA_FILE,
-                    GAS_COUPLING_PPLD_FILE, GAS_COUPLING_PPLD_FULLRANGE_FILE, GAS_COUPLING_PPLD_H2O700_FILE, open_gas_lut, registry, table_file,
-                    verify)
+                    GAS_COUPLING_PPLD_FILE, GAS_COUPLING_PPLD_V2_FILE, GAS_COUPLING_PPLD_H2O700_FILE,
+                    GAS_COUPLING_PPLD_FULLRANGE_FILE, GAS_COUPLING_PPLD_FULLRANGE_V3_FILE, open_gas_lut, registry,
+                    table_file, verify)
 from .transmittance import (O2_MODELS, O2_MODEL, H2O_MODELS, H2O_MODEL, S2_MIN, Gases, O2LineByLine,
                             GaseousTransmittance, path_length_transmittance, path_length_transmittance_mixture)
 from .h2o import H2OReptran
@@ -29,4 +30,5 @@ __all__ = ['Gases', 'O2LineByLine', 'H2OReptran', 'H2O_REPTRAN_FILE', 'GaseousTr
            'path_length_transmittance_mixture', 'open_gas_lut', 'registry', 'verify', 'O2_MODELS', 'O2_MODEL',
            'H2O_MODELS', 'H2O_MODEL',
            'S2_MIN', 'GAS_LUT_FILE', 'WATER_VAPOR_TRANSMITTANCE_FILE', 'O2_LBL_FILE', 'GAS_COUPLING_ETA_FILE',
-           'GAS_COUPLING_PPLD_FILE', 'GAS_COUPLING_PPLD_FULLRANGE_FILE', 'GAS_COUPLING_PPLD_H2O700_FILE', 'table_file']
+           'GAS_COUPLING_PPLD_FILE', 'GAS_COUPLING_PPLD_V2_FILE', 'GAS_COUPLING_PPLD_H2O700_FILE',
+           'GAS_COUPLING_PPLD_FULLRANGE_FILE', 'GAS_COUPLING_PPLD_FULLRANGE_V3_FILE', 'table_file']
