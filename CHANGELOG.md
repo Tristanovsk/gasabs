@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Docs: the coupling tables do not depend on the H2O model. The docstrings of `TermTransmittance` and
+  `GaseousTransmittance`, the README and the 0.4.0 entry below said they were fitted with the mean optical
+  thickness. They were fitted on the SOS-ABS coupled simulations only (CKD intervals decomposed into exponential
+  sums; radcalnet_oc `scripts/sos_abs_coupling`), and the path-length model is applied per channel (mean optical
+  thickness) or per REPTRAN representative wavelength (`'representative'`), so they need no refit for
+  `'representative'`. No code change.
+
 ## 0.4.1 (2026-12-13)
 
 - Docstrings only: the references added in 0.4.0 (`gasabs.H2OReptran`, `DEFAULT_H2O_MODEL`, `h2o_rep`,

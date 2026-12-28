@@ -69,7 +69,9 @@ class TermTransmittance:
         :py:class:`~gasabs.GasCoupling`; None: :py:data:`gasabs.GAS_COUPLING_PPLD_FILE`
     :param h2o_model: ``'mean_tau'`` (mean optical thickness of each REPTRAN band, as hGRS 2.1) or
         ``'representative'`` (REPTRAN representative wavelengths, ``gasabs.H2OReptran``, outside the
-        cells of the line-by-line O2). The coefficient table was fitted with the mean optical thickness.
+        cells of the line-by-line O2). The coefficient table does not depend on the H2O model: it was fitted on
+        the SOS-ABS CKD intervals, and the path-length model is applied per channel with the mean optical
+        thickness, or per representative wavelength with ``'representative'``.
     '''
 
     def __init__(self, gas_lut, coef_abs_scat, coupling='path_length', o2_model='lbl_o2b', ppld_file=None,

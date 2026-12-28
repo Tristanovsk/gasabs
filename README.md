@@ -32,7 +32,7 @@ T_atm = gt.get_coupled_transmittance(2.5, 'atm', aot550=0.1, coupling=cp)
 
 0.4.0 adds the setting `h2o_model` of `GaseousTransmittance` and `TermTransmittance`: `'mean_tau'` (default,
 transmittances of 0.3 bit for bit) or `'representative'` (`H2OReptran`, outside the cells of the line-by-line O2;
-the coupling tables, fitted with the mean optical thickness, are used as they are).
+the coupling tables, fitted on the SOS-ABS CKD and independent of the H2O model, are used as they are).
 
 ```python
 gt = gasabs.GaseousTransmittance(gasabs.open_gas_lut(), h2o_model='representative')

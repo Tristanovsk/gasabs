@@ -198,8 +198,8 @@ class GaseousTransmittance(Gases):
     :math:`\exp(-m\, c\, U\, \kappa)` of the mean optical thickness of the band, which absorbs too much where the
     lines saturate (940 nm band). In the cells of the line-by-line O2 bands (``o2_model='lbl'``) the mean optical
     thickness is kept, so that the sub-cell distributions of O2 and H2O are not combined; the water vapour
-    absorbs little there. The coupling tables (:py:class:`~gasabs.GasCoupling`) were fitted with the mean
-    optical thickness.
+    absorbs little there. The coupling tables (:py:class:`~gasabs.GasCoupling`) do not depend on the H2O model:
+    they were fitted on the SOS-ABS coupled simulations (CKD intervals), not on REPTRAN.
     '''
     #: absorption of O2 when ``o2_model`` is None
     DEFAULT_O2_MODEL = O2_MODEL
