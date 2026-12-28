@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.5.0 (2026-12-28)
+
+- **Change of the default photon path-length table**: `GAS_COUPLING_PPLD_FILE` is `gas_coupling_ppld_h2o700.csv`, the former
+  table with the window H2O-700 (698-712 nm). This range had no coupling (direct transmittance) although OLCI Oa11 and
+  Sentinel-2 B5 cover it. Same SOS-ABS simulations and fit as the other windows, whose rows are unchanged: only the
+  coupled transmittances at 698-712 nm change (`GasCoupling` with this file, `TermTransmittance` by default). Simulated TOA
+  reflectance over water: about +1 % in Oa11, +1.4 to +1.9 % in B5.
+- `GAS_COUPLING_PPLD_FULLRANGE_FILE` is `gas_coupling_ppld_fullrange_h2o700.csv`: the same window in the full-range table.
+- The former tables are unchanged and give the former values: `GAS_COUPLING_PPLD_V2_FILE` (`gas_coupling_ppld.csv`),
+  `GAS_COUPLING_PPLD_FULLRANGE_V3_FILE` (`gas_coupling_ppld_fullrange.csv`); the reference tests use them.
+- Validation: window mean of the path transmittance against the simulations, bias -20.2e-3 (direct) -> 1.5e-3; coastal
+  matchups (VEIT, GABU, CORO, 2142 OLCI and MSI scenes): the step of the excess from 665 to 709 nm is halved, and the
+  excess of Oa11 and B5 above the line of the neighbouring bands goes from 0.24-0.59e-3 to within 0.11e-3.
+- Uncertainty: the table is fitted for an aerosol scale height of 2 km; with 1 km the coupling effect is 14-18 % smaller at
+  an AOT of 0.15, 5 % at 0.05. The matchups in humid air suggest a correction about 30 % too strong (0.25e-3).
+- `NO2Coupling`, `split_no2_column` (`gasabs.no2`): effective NO2 column per term of the TOA signal,
+  `C_strat + eta_X C_trop`, the stratospheric part (`NO2_STRAT`, 3e15 molec cm-2) along the direct beam and the
+  tropospheric excess of the total column (CAMS `tcno2`) with a factor per term: `'atm'` (path reflectance),
+  `'w'` (water-leaving signal), `'Ed'` (irradiance), `'dir'` (1). The processors divided the whole signal by the
+  direct transmittance of the total column: for 1e16 molec cm-2 in the boundary layer, rho_w too high by 1.8e-3
+  (maritime) to 2.5e-3 (urban) at 412 nm, SZA 40 (SOS-ABS emulation of GRS).
+- Table `gas_coupling_no2.csv` (registry, `GAS_COUPLING_NO2_FILE`): eta of R0, A and Ed fitted on SOS-ABS coupled
+  simulations (radcalnet_oc make_luts_no2.py, commit b1b1307), layers 0-1 km (`'bl'`) and 2-5 km (`'ft'`), WMO
+  maritime and urban aerosols, 365-560 nm, SZA 20-70, AOT550 0.05-0.4. At 412 nm, SZA 40, AOT 0.15: eta_atm 0.29
+  (bl, maritime), 0.25 (bl, urban), 0.63 (ft); eta_w, eta_Ed 1.2.
+- `NO2Coupling` changes none of the other transmittances; tests `tests/test_no2.py`.
+
 ## 0.4.1 (2026-12-13)
 
 - Docstrings only: the references added in 0.4.0 (`gasabs.H2OReptran`, `DEFAULT_H2O_MODEL`, `h2o_rep`,

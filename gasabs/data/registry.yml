@@ -34,11 +34,19 @@ tables:
   gas_coupling_ppld.csv:
     sha256: 875031a5cf0a199c252c7daf88664f0f8eed049d26d780fd756520926877a76f
     size: 3774
-    description: GasCoupling table, form ppld (photon path-length model), 7 windows 684-990 nm, terms atm, w, Ed; default
-      of radcalnet_oc (gas_coupling=path_length)
+    description: GasCoupling table, form ppld (photon path-length model), 7 windows 684-990 nm, terms atm, w, Ed;
+      default of gasabs up to 0.4 (GAS_COUPLING_PPLD_V2_FILE)
     source: SOS-ABS coupled simulations, set v2 (CKD 5 cm-1 decomposed into exponential sums)
     generator: radcalnet_oc scripts/sos_abs_coupling/make_luts.py and ppld.py
     origin: radcalnet_oc data/auxdata, commit 27bf045 (2026-11-12)
+  gas_coupling_ppld_h2o700.csv:
+    sha256: 11b6f409dfd35fc68fe6073ec64389b3c13263699e43159871c43c9a53ece9b9
+    size: 4387
+    description: GasCoupling table, form ppld, the 7 windows of gas_coupling_ppld.csv (same rows) and the window H2O-700
+      (698-712 nm, OLCI Oa11, MSI B5); default of the package, GAS_COUPLING_PPLD_FILE
+    source: SOS-ABS coupled simulations, set v2, and the same set at 698-712 nm (SOS-ABS e29919f, 22 December 2026)
+    generator: radcalnet_oc scripts/sos_abs_coupling/run_700.py and fit_700.py
+    origin: radcalnet_oc scripts/sos_abs_coupling, commit 47e5782 (2026-12-22)
   gas_coupling_ppld_fullrange.csv:
     sha256: df663a7e6e21e33afb6b8aa2957a04d910c6b6d90756d620e49230be05abf529
     size: 9373
@@ -46,6 +54,14 @@ tables:
     source: SOS-ABS coupled simulations (radcalnet_oc scripts/sos_abs_coupling, commit d855393, fullrange.py fit_full)
     generator: hGRS utils/fit_gas_coupling_full.py
     origin: hGRS hgrs/data/aux/gas_coupling_ppld_full.csv, commit df9755b (2026-11-13)
+  gas_coupling_ppld_fullrange_h2o700.csv:
+    sha256: e0295b53df72a5140ade43490f85919250046fe75e5484b08b76aef8f002503e
+    size: 9998
+    description: GasCoupling table, form ppld, the 19 windows of gas_coupling_ppld_fullrange.csv (same rows) and the window
+      H2O-700 (698-712 nm); GAS_COUPLING_PPLD_FULLRANGE_FILE
+    source: SOS-ABS coupled simulations, sets v2 and v3, and the grid of v2 at 698-712 nm (SOS-ABS e29919f, 22 December 2026)
+    generator: rows H2O-700 of gas_coupling_ppld_h2o700.csv inserted in gas_coupling_ppld_fullrange.csv
+    origin: radcalnet_oc scripts/sos_abs_coupling, commit 47e5782 (2026-12-22)
   h2o_reptran_fine.nc:
     sha256: 50ce2c13116f513d5ded9321cefc76b56bde867390f06e0cbbeaf8cb11f32fd8
     size: 1998035
@@ -55,3 +71,11 @@ tables:
       column
     generator: scripts/make_h2o_reptran_lut.py
     origin: gasabs 0.3.0 (2026-12-12)
+  gas_coupling_no2.csv:
+    sha256: 35a5a4da80eed27b537fe7393c44ac6be3acc2fc717d9d9673f30d0f6145a5f0
+    size: 37358
+    description: NO2Coupling table, factor eta of the tropospheric NO2 column per term (R0, A, Ed), layers 0-1 km (bl)
+      and 2-5 km (ft), WMO maritime and urban aerosols, 365-560 nm, SZA 20-70, AOT550 0.05-0.4
+    source: SOS-ABS coupled simulations (NO2 alone, US mid-latitude profile + 1e16 molec cm-2, CKD 5 cm-1, VZA 30)
+    generator: radcalnet_oc scripts/sos_abs_coupling/make_luts_no2.py fit
+    origin: radcalnet_oc scripts/sos_abs_coupling/gas_coupling_no2_full.csv, commit b1b1307 (2026-12-14)
