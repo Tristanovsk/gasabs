@@ -32,7 +32,7 @@ T_atm = gt.get_coupled_transmittance(2.5, 'atm', aot550=0.1, coupling=cp)
 
 ## Versions
 
-0.5.0 (in development) changes the default photon path-length tables: window H2O-700 (698-712 nm, OLCI Oa11, Sentinel-2 B5) added,
+0.5.0 changes the default photon path-length tables: window H2O-700 (698-712 nm, OLCI Oa11, Sentinel-2 B5) added,
 other windows unchanged. The former transmittances are obtained with the former tables:
 
 ```python

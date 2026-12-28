@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (0.5.0.dev1)
+## 0.5.0 (2026-12-28)
 
 - **Change of the default photon path-length table**: `GAS_COUPLING_PPLD_FILE` is `gas_coupling_ppld_h2o700.csv`, the former
   table with the window H2O-700 (698-712 nm). This range had no coupling (direct transmittance) although OLCI Oa11 and
